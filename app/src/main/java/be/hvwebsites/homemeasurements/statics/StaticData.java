@@ -26,6 +26,7 @@ public class StaticData {
             "be.hvwebsites.EXTRA_INTENT_KEY_ENTITY";
 
     // Global Constants
+    public static final String EMPTY_STRING = "";
     public static final int ITEM_NOT_FOUND = 99999;
     public static final IDNumber IDNUMBER_NOT_FOUND = new IDNumber(ITEM_NOT_FOUND);
 

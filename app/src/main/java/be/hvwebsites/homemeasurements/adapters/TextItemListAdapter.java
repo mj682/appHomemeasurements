@@ -13,12 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import be.hvwebsites.homemeasurements.EditEntity;
+import be.hvwebsites.homemeasurements.EditMeasurement;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
 import be.hvwebsites.homemeasurements.statics.StaticData;
 
-public class TextItemListAdapter {
+public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapter.ListViewHolder> {
     private final LayoutInflater inflater;
     private Context mContext;
     private List<ListItemHelper> itemList;
