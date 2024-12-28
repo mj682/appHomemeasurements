@@ -1,6 +1,7 @@
 package be.hvwebsites.homemeasurements;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -28,10 +29,13 @@ import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
 import be.hvwebsites.homemeasurements.repositories.Cookie;
 import be.hvwebsites.homemeasurements.repositories.CookieRepository;
 import be.hvwebsites.homemeasurements.returninfo.ReturnInfo;
+import be.hvwebsites.homemeasurements.services.FileBaseService;
 import be.hvwebsites.homemeasurements.statics.StaticData;
 import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
 
 public class MainActivity extends AppCompatActivity {
+    // Device
+    private final String deviceModel = Build.MODEL;
     private EntitiesViewModel viewModel;
     private List<ListItemHelper> itemList = new ArrayList<>();
     private String locationSelection = "";
@@ -42,11 +46,18 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Creer een filebase service (bevat file base en file base directory) obv device en package name
+        FileBaseService fileBaseService = new FileBaseService(deviceModel, getPackageName());
+//        filebaseDir = fileBaseService.getFileBaseDir();
+//        fileBase = fileBaseService.getFileBase();
+
+
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
         // Basis directory definitie
-        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
+        //String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
+        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
         // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {

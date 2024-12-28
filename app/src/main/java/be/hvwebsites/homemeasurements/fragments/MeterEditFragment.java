@@ -16,6 +16,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
 import be.hvwebsites.homemeasurements.ManageEntities;
+import be.hvwebsites.homemeasurements.R;
 import be.hvwebsites.homemeasurements.constants.ElectricityPriceType;
 import be.hvwebsites.homemeasurements.constants.HomeService;
 import be.hvwebsites.homemeasurements.constants.SpecificData;

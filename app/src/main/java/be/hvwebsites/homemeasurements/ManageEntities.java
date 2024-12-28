@@ -64,8 +64,8 @@ public class ManageEntities extends AppCompatActivity {
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
         // Basis directory definitie
-        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
-//        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
+//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
+        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
         // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {
@@ -104,7 +104,9 @@ public class ManageEntities extends AppCompatActivity {
             case SpecificData.ENTITY_TYPE_1:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T1);
                 labelColHead1.setText(SpecificData.HEAD_LIST_ACTIVITY_T1);
-                itemList.addAll(viewModel.getLocationItemList());
+                if (!viewModel.locationsEmpty()){
+                    itemList.addAll(viewModel.getLocationItemList());
+                }
                 break;
             case SpecificData.ENTITY_TYPE_2:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T2);

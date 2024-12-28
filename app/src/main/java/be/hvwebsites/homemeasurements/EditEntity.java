@@ -12,6 +12,8 @@ import androidx.lifecycle.ViewModelProvider;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
 import be.hvwebsites.homemeasurements.entities.Location;
 import be.hvwebsites.homemeasurements.entities.Meter;
+import be.hvwebsites.homemeasurements.fragments.LocationEditFragment;
+import be.hvwebsites.homemeasurements.fragments.MeterEditFragment;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.repositories.Cookie;
 import be.hvwebsites.homemeasurements.repositories.CookieRepository;
@@ -41,8 +43,8 @@ public class EditEntity extends AppCompatActivity {
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
         // Basis directory definitie
-        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
-//        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
+//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
+        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
         // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {

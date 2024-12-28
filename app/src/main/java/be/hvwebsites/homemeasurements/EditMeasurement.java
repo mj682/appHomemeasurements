@@ -50,8 +50,8 @@ public class EditMeasurement extends AppCompatActivity implements NewDatePickerI
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
         // Basis directory definitie
-        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
-//        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
+//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
+        String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
         // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {

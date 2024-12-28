@@ -427,6 +427,14 @@ public class EntitiesViewModel extends AndroidViewModel {
         this.spinnerSelection = spinnerSelection;
     }
 
+    public boolean locationsEmpty(){
+        if (locationList.size() == 0){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     public List<Location> getLocationList() {
         return locationList;
     }

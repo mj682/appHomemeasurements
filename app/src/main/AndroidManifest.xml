@@ -14,6 +14,30 @@
         android:theme="@style/Theme.HomeMeasurements"
         tools:targetApi="31">
         <activity
+            android:name=".EditMeasurement"
+            android:label="@string/title_edit_measurement"
+            android:parentActivityName=".ManageEntities">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".ManageEntities" />
+        </activity>
+        <activity
+            android:name=".EditEntity"
+            android:label="@string/title_edit_entity"
+            android:parentActivityName=".ManageEntities">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".ManageEntities" />
+        </activity>
+        <activity
+            android:name=".ManageEntities"
+            android:label="@string/title_manage_entities"
+            android:parentActivityName=".MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
@@ -28,6 +52,10 @@
                 android:name="android.app.lib_name"
                 android:value="" />
         </activity>
+
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
     </application>
 
 </manifest>

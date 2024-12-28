@@ -15,6 +15,7 @@ import java.util.List;
 
 import be.hvwebsites.homemeasurements.EditEntity;
 import be.hvwebsites.homemeasurements.EditMeasurement;
+import be.hvwebsites.homemeasurements.R;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
@@ -57,7 +58,7 @@ public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapte
 
             Intent intent;
 
-            if (entityType == SpecificData.ENTITY_TYPE_3){
+            if (entityType.equals(SpecificData.ENTITY_TYPE_3)){
                 intent = new Intent(mContext, EditMeasurement.class);
             }else {
                 intent = new Intent(mContext, EditEntity.class);

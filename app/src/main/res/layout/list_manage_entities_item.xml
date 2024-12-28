@@ -11,6 +11,7 @@
         android:layout_height="30dp"
         android:layout_marginStart="10dp"
         app:layout_constraintStart_toStartOf="parent"
-        tools:text="entitiy item" />
+        tools:text="entitiy item"
+        android:layout_marginLeft="10dp" />
 
 </android.widget.LinearLayout>

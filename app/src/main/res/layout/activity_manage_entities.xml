@@ -14,7 +14,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_manage_entities"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="8dp" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_manage_entities"
@@ -27,7 +28,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_baseline_add_24"
-        android:contentDescription="TODO" />
+        android:contentDescription="TODO"
+        android:layout_marginRight="16dp" />
 
     <Spinner
         android:id="@+id/spinnerForMeter"
