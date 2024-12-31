@@ -46,12 +46,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Creer een filebase service (bevat file base en file base directory) obv device en package name
-        FileBaseService fileBaseService = new FileBaseService(deviceModel, getPackageName());
-//        filebaseDir = fileBaseService.getFileBaseDir();
-//        fileBase = fileBaseService.getFileBase();
-
-
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
@@ -262,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
         // Handle action bar item clicks here. The action bar will
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
-        Intent mainIntent = new Intent(MainActivity.this, ManageEntities.class);
+        Intent mainIntent = new Intent(MainActivity.this, EntityManager.class);
         switch (item.getItemId()) {
             case R.id.menu_beheer_locaties:
                 // ga naar activity ManageEntities vr locaties

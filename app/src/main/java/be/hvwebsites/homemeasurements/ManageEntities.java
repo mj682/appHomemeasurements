@@ -1,6 +1,7 @@
 package be.hvwebsites.homemeasurements;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -33,6 +34,8 @@ import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
 
 public class ManageEntities extends AppCompatActivity {
     // Activiteit om meerdere entities te beheren (toevoegen, aanpassen, deleten)
+    // Device
+    private final String deviceModel = Build.MODEL;
     private EntitiesViewModel viewModel;
     private String entityType = "";
     private List<ListItemHelper> itemList = new ArrayList<>();

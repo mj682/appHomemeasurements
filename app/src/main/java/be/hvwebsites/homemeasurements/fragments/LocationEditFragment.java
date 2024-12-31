@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
+import be.hvwebsites.homemeasurements.EntityManager;
 import be.hvwebsites.homemeasurements.ManageEntities;
 import be.hvwebsites.homemeasurements.R;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
@@ -82,7 +83,7 @@ public class LocationEditFragment extends Fragment {
                     viewModel.getLocationList().add(newLocation);
                 }
                 viewModel.storeLocations();
-                Intent replyIntent = new Intent(getContext(), ManageEntities.class);
+                Intent replyIntent = new Intent(getContext(), EntityManager.class);
                 replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_1);
                 startActivity(replyIntent);
             }

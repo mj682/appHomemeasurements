@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
+import be.hvwebsites.homemeasurements.EntityManager;
 import be.hvwebsites.homemeasurements.ManageEntities;
 import be.hvwebsites.homemeasurements.R;
 import be.hvwebsites.homemeasurements.constants.ElectricityPriceType;
@@ -231,7 +232,7 @@ public class MeterEditFragment extends Fragment {
                 // Bewaren
                 viewModel.storeMeters();
                 // Terug gaan nr lijst
-                Intent replyIntent = new Intent(getContext(), ManageEntities.class);
+                Intent replyIntent = new Intent(getContext(), EntityManager.class);
                 replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_2);
                 replyIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
                 startActivity(replyIntent);
