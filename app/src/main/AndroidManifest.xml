@@ -16,21 +16,21 @@
         <activity
             android:name=".EditMeasurement"
             android:label="@string/title_edit_measurement"
-            android:parentActivityName=".EntityManager">
+            android:parentActivityName=".ManageEntities">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".EntityManager" />
+                android:value=".ManageEntities" />
         </activity>
         <activity
             android:name=".EditEntity"
             android:label="@string/title_edit_entity"
-            android:parentActivityName=".EntityManager">
+            android:parentActivityName=".ManageEntities">
             <meta-data
                 android:name="android.support.PARENT_ACTIVITY"
-                android:value=".EntityManager" />
+                android:value=".ManageEntities" />
         </activity>
         <activity
-            android:name=".EntityManager"
+            android:name=".ManageEntities"
             android:label="@string/title_manage_entities"
             android:parentActivityName=".MainActivity">
             <meta-data

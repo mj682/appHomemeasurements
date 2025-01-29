@@ -256,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
         // Handle action bar item clicks here. The action bar will
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
-        Intent mainIntent = new Intent(MainActivity.this, EntityManager.class);
+        Intent mainIntent = new Intent(MainActivity.this, ManageEntities.class);
         switch (item.getItemId()) {
             case R.id.menu_beheer_locaties:
                 // ga naar activity ManageEntities vr locaties
