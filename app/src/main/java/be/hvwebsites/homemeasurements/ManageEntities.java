@@ -39,7 +39,6 @@ public class ManageEntities extends AppCompatActivity {
     private final String deviceModel = Build.MODEL;
     private EntitiesViewModel viewModel;
     private String entityType = "";
-    private List<ListItemHelper> itemList = new ArrayList<>();
     private String locationSelection = "";
 
     @Override
@@ -50,19 +49,6 @@ public class ManageEntities extends AppCompatActivity {
         // Spinner deactiveren, wordt terug geactiveerd voor meter
         Spinner locationForMeterSpinner = (Spinner) findViewById(R.id.spinnerForMeter);
         locationForMeterSpinner.setVisibility(View.INVISIBLE);
-
-        // FloatingActionButton
-        FloatingActionButton fab = findViewById(R.id.fab_manage_entities);
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent manIntent = new Intent(ManageEntities.this, EditEntity.class);
-                manIntent.putExtra(SpecificData.ENTITY_TYPE, entityType);
-                manIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
-                manIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
-                startActivity(manIntent);
-            }
-        });
 
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
@@ -175,6 +161,19 @@ public class ManageEntities extends AppCompatActivity {
                     .add(R.id.fragmentListEntities, ListEntitiesFragment.class, fragmentBundle)
                     .commit();
         }
+
+        // FloatingActionButton
+        FloatingActionButton fab = findViewById(R.id.fab_manage_entities);
+        fab.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent manIntent = new Intent(ManageEntities.this, EditEntity.class);
+                manIntent.putExtra(SpecificData.ENTITY_TYPE, entityType);
+                manIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
+                manIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
+                startActivity(manIntent);
+            }
+        });
 
 /*
         // Recyclerview definieren

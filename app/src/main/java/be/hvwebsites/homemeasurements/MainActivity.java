@@ -29,7 +29,6 @@ import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
 import be.hvwebsites.homemeasurements.repositories.Cookie;
 import be.hvwebsites.homemeasurements.repositories.CookieRepository;
 import be.hvwebsites.homemeasurements.returninfo.ReturnInfo;
-import be.hvwebsites.homemeasurements.services.FileBaseService;
 import be.hvwebsites.homemeasurements.statics.StaticData;
 import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
 
@@ -164,7 +163,7 @@ public class MainActivity extends AppCompatActivity {
                 locCookie.setCookieValue(locationSelection);
                 cookieRepository.addCookie(locCookie);
 
-                // TODO: meting lijst leeg maken of recyclerview clearen
+                // Meting lijst leeg maken of recyclerview clearen
                 itemList.clear();
                 adapter.setEntityType(SpecificData.ENTITY_TYPE_3);
                 adapter.setItemList(itemList);

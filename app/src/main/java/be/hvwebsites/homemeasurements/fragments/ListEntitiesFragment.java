@@ -61,8 +61,8 @@ public class ListEntitiesFragment extends Fragment {
 
         // Recyclerview definieren
         RecyclerView recyclerView = view.findViewById(R.id.recycler_list_entities);
-        final TextItemListAdapter adapter = new TextItemListAdapter(this.getContext());
-        recyclerView.setAdapter(adapter);
+        final TextItemListAdapter listEntitiesAdapter = new TextItemListAdapter(this.getContext());
+        recyclerView.setAdapter(listEntitiesAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this.getContext()));
         itemList.clear();
 
@@ -86,7 +86,13 @@ public class ListEntitiesFragment extends Fragment {
             default:
                 break;
         }
-        adapter.setItemList(itemList);
+
+        // Als er nog geen items zijn, melding in list zetten
+        if (itemList.size() == 0){
+            itemList.add(0, new ListItemHelper("Er zijn nog geen items !", "", new IDNumber(0)));
+        }
+
+        listEntitiesAdapter.setItemList(itemList);
 
         // om te kunnen swipen in de recyclerview ; swippen == deleten
         ItemTouchHelper helper = new ItemTouchHelper(
@@ -124,12 +130,12 @@ public class ListEntitiesFragment extends Fragment {
                                 break;
                         }
                         // Refresh recyclerview
-                        adapter.setEntityType(entityType);
-                        adapter.setItemList(itemList);
+                        listEntitiesAdapter.setEntityType(entityType);
+                        listEntitiesAdapter.setItemList(itemList);
                     }
                 });
         helper.attachToRecyclerView(recyclerView);
-        adapter.setEntityType(entityType);
-        adapter.setItemList(itemList);
+        listEntitiesAdapter.setEntityType(entityType);
+        listEntitiesAdapter.setItemList(itemList);
     }
 }
