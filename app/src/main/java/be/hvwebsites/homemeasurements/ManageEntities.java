@@ -53,10 +53,27 @@ public class ManageEntities extends AppCompatActivity {
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
+
         // Basis directory definitie
-//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
         String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
-        // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
+
+        // Cookies definitie
+        CookieRepository cookieRepository = new CookieRepository(baseDir);
+
+        // Over welke entity gaat het --> intent nakijken
+        Intent mgmtIntent = getIntent();
+        entityType = mgmtIntent.getStringExtra(SpecificData.ENTITY_TYPE);
+        if (entityType == null){
+            //entityType = SpecificData.ENTITY_TYPE_1; //Default entity type indien de back arrows gebruikt worden
+            // Beter is van cookie op te halen
+            entityType = cookieRepository.getCookieValueFromLabel(SpecificData.ENTITY_TYPE);
+        }
+
+        // Initialize viewmodel mt data vh entitytype
+        ReturnInfo viewmodelStatus = new ReturnInfo(0);
+        if (entityType.equals(SpecificData.ENTITY_TYPE_1)){
+            viewmodelStatus = viewModel.initLocations(baseDir);
+        }
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {
             // Files gelezen
@@ -68,16 +85,6 @@ public class ManageEntities extends AppCompatActivity {
             Toast.makeText(ManageEntities.this,
                     "Ophalen data is mislukt",
                     Toast.LENGTH_LONG).show();
-        }
-
-        CookieRepository cookieRepository = new CookieRepository(baseDir);
-        // Over welke entity gaat het --> intent nakijken
-        Intent mgmtIntent = getIntent();
-        entityType = mgmtIntent.getStringExtra(SpecificData.ENTITY_TYPE);
-        if (entityType == null){
-            //entityType = SpecificData.ENTITY_TYPE_1; //Default entity type indien de back arrows gebruikt worden
-            // Beter is van cookie op te halen
-            entityType = cookieRepository.getCookieValueFromLabel(SpecificData.ENTITY_TYPE);
         }
 
         // Bundle voorbereiden om mee te geven aan fragment

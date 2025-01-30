@@ -24,40 +24,40 @@
         android:id="@+id/label_location"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:layout_marginTop="12dp"
         android:text="@string/label_location"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="16dp" />
 
     <Spinner
         android:id="@+id/spinner_location"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         app:layout_constraintStart_toEndOf="@+id/label_location"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/label_meter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:layout_marginTop="12dp"
         android:text="@string/label_meter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/label_location" />
+        app:layout_constraintTop_toBottomOf="@+id/label_location"
+        android:layout_marginLeft="16dp" />
 
     <Spinner
         android:id="@+id/spinner_meter"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         app:layout_constraintStart_toEndOf="@+id/label_location"
-        app:layout_constraintTop_toBottomOf="@+id/spinner_location" />
+        app:layout_constraintTop_toBottomOf="@+id/spinner_location"
+        android:layout_marginLeft="16dp" />
 
     <!--
         <TextView
@@ -75,66 +75,66 @@
         android:id="@+id/msrmnt_date_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
         android:layout_marginTop="8dp"
         android:fontFamily="monospace"
         android:text="@string/datumLabel"
         android:textSize="12sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button_new_msrmnt" />
+        app:layout_constraintTop_toBottomOf="@+id/button_new_msrmnt"
+        android:layout_marginLeft="24dp" />
 
     <TextView
         android:id="@+id/msrmnt_meterstand_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
         android:fontFamily="monospace"
         android:text="@string/meterstandLabel"
         android:textSize="12sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/msrmnt_date_header"
-        app:layout_constraintStart_toEndOf="@+id/msrmnt_date_header" />
+        app:layout_constraintStart_toEndOf="@+id/msrmnt_date_header"
+        android:layout_marginLeft="32dp" />
 
     <TextView
         android:id="@+id/msrmnt_verbruik_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
         android:fontFamily="monospace"
         android:text="@string/verbruikLabel"
         android:textSize="12sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/msrmnt_date_header"
-        app:layout_constraintStart_toEndOf="@+id/msrmnt_meterstand_header" />
+        app:layout_constraintStart_toEndOf="@+id/msrmnt_meterstand_header"
+        android:layout_marginLeft="8dp" />
 
     <TextView
         android:id="@+id/msrmnt_dagverbruik_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:fontFamily="monospace"
         android:text="@string/dagverbruikLabel"
         android:textSize="12sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/msrmnt_date_header"
-        app:layout_constraintStart_toEndOf="@+id/msrmnt_verbruik_header" />
+        app:layout_constraintStart_toEndOf="@+id/msrmnt_verbruik_header"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/msrmnt_periode_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
         android:fontFamily="monospace"
         android:text="@string/periodeLabel"
         android:textSize="12sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/msrmnt_date_header"
-        app:layout_constraintStart_toEndOf="@+id/msrmnt_dagverbruik_header" />
+        app:layout_constraintStart_toEndOf="@+id/msrmnt_dagverbruik_header"
+        android:layout_marginLeft="16dp" />
 
     <Button
         android:id="@+id/button_new_msrmnt"
         android:layout_width="88dp"
         android:layout_height="78dp"
-        android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:text="@string/button_meting_toevoegen"
         app:layout_constraintStart_toEndOf="@+id/spinner_location"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="16dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

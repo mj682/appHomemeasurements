@@ -43,7 +43,10 @@ public class EntitiesViewModel extends AndroidViewModel {
     }
 
     public ReturnInfo initializeViewModel(String basedir){
-        ReturnInfo returnInfo = new ReturnInfo(0);
+        ReturnInfo returnInfo = initMeasuremnts(basedir);
+
+        return  returnInfo;
+/*
         this.basedir = basedir;
         // Filedefinities
         locationFile = new File(basedir, LOCATION_FILE);
@@ -70,6 +73,63 @@ public class EntitiesViewModel extends AndroidViewModel {
                     returnInfo.setReturnCode(100);
                     returnInfo.setReturnMessage(SpecificData.NO_MEASUREMENTS_YET);
                 }
+            }
+        }
+        return returnInfo;
+*/
+    }
+
+    public ReturnInfo initLocations(String basedir){
+        ReturnInfo returnInfo = new ReturnInfo(0);
+
+        // Filedefinities
+        locationFile = new File(basedir, LOCATION_FILE);
+
+        // Ophalen Locaties
+        repository = new FlexiRepository(locationFile);
+        locationList.addAll(getLocationsFromDataList(repository.getDataList()));
+        if (locationList.size() == 0) {
+            returnInfo.setReturnCode(100);
+            returnInfo.setReturnMessage(SpecificData.NO_LOCATIONS_YET);
+        }
+        return returnInfo;
+    }
+
+    public ReturnInfo initMeters(String basedir){
+        ReturnInfo returnInfo = new ReturnInfo(0);
+
+        // Filedefinities
+        meterFile = new File(basedir, METER_FILE);
+
+        // Als er nog geen locations zijn, heeft het geen zin om meters op te halen
+        returnInfo = initLocations(basedir);
+        if (locationList.size() > 0){
+            // Ophalen meters
+            repository = new FlexiRepository(meterFile);
+            meterList.addAll(getMetersFromDataList(repository.getDataList()));
+            if (meterList.size() == 0) {
+                returnInfo.setReturnCode(100);
+                returnInfo.setReturnMessage(SpecificData.NO_METERS_YET);
+            }
+        }
+        return returnInfo;
+    }
+
+    public ReturnInfo initMeasuremnts(String basedir){
+        ReturnInfo returnInfo = new ReturnInfo(0);
+
+        // Filedefinities
+        measurementFile = new File(basedir, MEASUREMENT_FILE);
+
+        // Als er nog geen locations of meters zijn, heeft het geen zin om metingen op te halen
+        returnInfo = initMeters(basedir);
+        if (meterList.size() > 0) {
+            // Ophalen metingen
+            repository = new FlexiRepository(measurementFile);
+            measurementList.addAll(getMeasurementsFromDataList(repository.getDataList()));
+            if (measurementList.size() == 0) {
+                returnInfo.setReturnCode(100);
+                returnInfo.setReturnMessage(SpecificData.NO_MEASUREMENTS_YET);
             }
         }
         return returnInfo;

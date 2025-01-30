@@ -48,18 +48,13 @@ public class MainActivity extends AppCompatActivity {
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
+
         // Basis directory definitie
-        //String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
         String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
+
         // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
-        if (viewModelStatus.getReturnCode() == 0) {
-            // Files gelezen
-        } else if (viewModelStatus.getReturnCode() == 100) {
-            Toast.makeText(MainActivity.this,
-                    viewModelStatus.getReturnMessage(),
-                    Toast.LENGTH_LONG).show();
-        } else {
+        if (viewModelStatus.getReturnCode() < 0) {
             Toast.makeText(MainActivity.this,
                     "Ophalen data is mislukt",
                     Toast.LENGTH_LONG).show();
