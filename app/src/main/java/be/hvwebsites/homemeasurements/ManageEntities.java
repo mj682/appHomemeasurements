@@ -70,21 +70,19 @@ public class ManageEntities extends AppCompatActivity {
         }
 
         // Initialize viewmodel mt data vh entitytype
-        ReturnInfo viewmodelStatus = new ReturnInfo(0);
+        ReturnInfo viewModelStatus = new ReturnInfo(0);
         if (entityType.equals(SpecificData.ENTITY_TYPE_1)){
-            viewmodelStatus = viewModel.initLocations(baseDir);
+            viewModelStatus = viewModel.initLocations(baseDir);
+        } else if (entityType.equals(SpecificData.ENTITY_TYPE_2)){
+            viewModelStatus = viewModel.initMeters(baseDir);
         }
-        ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
-        if (viewModelStatus.getReturnCode() == 0) {
-            // Files gelezen
-        } else if (viewModelStatus.getReturnCode() == 100) {
-//            Toast.makeText(ManageEntities.this,
-//                    viewModelStatus.getReturnMessage(),
-//                    Toast.LENGTH_LONG).show();
-        } else {
-            Toast.makeText(ManageEntities.this,
-                    "Ophalen data is mislukt",
+        if (viewModelStatus.getReturnCode() < 0) {
+            Toast.makeText(ManageEntities.this, "Ophalen data is mislukt",
                     Toast.LENGTH_LONG).show();
+        }
+        if (viewModelStatus.getReturnMessage().length() > 0){
+            Toast.makeText(ManageEntities.this, viewModelStatus.getReturnMessage()
+                    ,Toast.LENGTH_LONG).show();
         }
 
         // Bundle voorbereiden om mee te geven aan fragment
@@ -141,7 +139,7 @@ public class ManageEntities extends AppCompatActivity {
                         locationSelection = String.valueOf(parent.getItemAtPosition(position));
                         viewModel.setSpinnerSelection(locationSelection);
                         if (viewModel.getLocationByName(locationSelection) != null){
-                            // TODO: hier moet location meegegevern worden aan fragment
+                            // Hier moet location meegegevern worden aan fragment
                             fragmentBundle.putString(SpecificData.ENTITY_TYPE_1, locationSelection);
 /*
                             itemList.clear();

@@ -37,8 +37,8 @@ public class MainActivity extends AppCompatActivity {
     private final String deviceModel = Build.MODEL;
     private EntitiesViewModel viewModel;
     private List<ListItemHelper> itemList = new ArrayList<>();
-    private String locationSelection = "";
-    private String meterSelection = "";
+    private String locationSelection = String.valueOf(StaticData.ITEM_NOT_FOUND);
+    private String meterSelection = String.valueOf(StaticData.ITEM_NOT_FOUND);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,7 +86,7 @@ public class MainActivity extends AppCompatActivity {
         }
         locSpinAdapter.addAll(locationNameList);
         int locationIndex = getListIndexByName(locationSelection, locationNameList);
-        // Als er al een locationSelection is moet die ingevyld worden in de spinner
+        // Als er al een locationSelection is moet die ingevuld worden in de spinner
         if (locationIndex != StaticData.ITEM_NOT_FOUND){
             // animate parameter met false staan om het onnodig afvuren vd spinner tegen te gaan
             locationSpinner.setSelection(locationIndex, false);
@@ -220,8 +220,8 @@ public class MainActivity extends AppCompatActivity {
         newbutton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if ((!locationSelection.equals(StaticData.EMPTY_STRING))
-                        && (!meterSelection.equals(StaticData.EMPTY_STRING))){
+                if ((!locationSelection.equals(String.valueOf(StaticData.ITEM_NOT_FOUND)))
+                        && (!meterSelection.equals(String.valueOf(StaticData.ITEM_NOT_FOUND)))){
                     // locatie & meter zijn gekend, er mag een nieuwe meting geregistreerd worden
                     Intent mIntent = new Intent(MainActivity.this, EditMeasurement.class);
                     mIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_3);

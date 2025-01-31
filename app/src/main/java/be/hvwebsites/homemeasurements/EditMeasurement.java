@@ -26,19 +26,11 @@ import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
 
 public class EditMeasurement extends AppCompatActivity implements NewDatePickerInterface{
     private EntitiesViewModel viewModel;
-    private TextView instruction;
-    private String entityType = "";
     private String action = "";
     private String locationSelection = "";
     private String meterSelection = "";
     private int iDToUpdate = StaticData.ITEM_NOT_FOUND;
-    private Measurement msrmntToUpdate;
     private EditText dateView;
-    private TextView labelValue1View;
-    private EditText value1View;
-    private TextView labelValue2View;
-    private TextView locationValueView;
-    private TextView meterValueView;
     private EditText meterstandView;
 
 
@@ -49,34 +41,33 @@ public class EditMeasurement extends AppCompatActivity implements NewDatePickerI
 
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
+
         // Basis directory definitie
-//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
         String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
-        // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
-        ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
-        if (viewModelStatus.getReturnCode() == 0) {
-            // Files gelezen
-        } else if (viewModelStatus.getReturnCode() == 100) {
-            Toast.makeText(EditMeasurement.this,
-                    viewModelStatus.getReturnMessage(),
-                    Toast.LENGTH_LONG).show();
-        } else {
-            Toast.makeText(EditMeasurement.this,
-                    "Ophalen data is mislukt",
-                    Toast.LENGTH_LONG).show();
-        }
 
         // Intent bekijken
         Intent editIntent = getIntent();
         action = editIntent.getStringExtra(StaticData.EXTRA_INTENT_KEY_ACTION);
-        entityType = editIntent.getStringExtra(SpecificData.ENTITY_TYPE);
+        String entityType = editIntent.getStringExtra(SpecificData.ENTITY_TYPE);
         locationSelection = editIntent.getStringExtra(SpecificData.LOCATION_SPIN);
         meterSelection = editIntent.getStringExtra(SpecificData.METER_SPIN);
 
+        // Initialize viewmodel mt metingen
+        ReturnInfo viewModelStatus = new ReturnInfo(0);
+        viewModelStatus = viewModel.initMeasuremnts(baseDir);
+        if (viewModelStatus.getReturnCode() < 0) {
+            Toast.makeText(EditMeasurement.this, "Ophalen data is mislukt",
+                    Toast.LENGTH_LONG).show();
+        }
+        if (viewModelStatus.getReturnMessage().length() > 0){
+            Toast.makeText(EditMeasurement.this, viewModelStatus.getReturnMessage()
+                    ,Toast.LENGTH_LONG).show();
+        }
+
         // Schermvelden Definities
-        instruction = findViewById(R.id.instructionNewMsrmnt);
-        locationValueView = findViewById(R.id.locationNameMsrmnt);
-        meterValueView = findViewById(R.id.meterNameMsrmnt);
+        TextView instruction = findViewById(R.id.instructionNewMsrmnt);
+        TextView locationValueView = findViewById(R.id.locationNameMsrmnt);
+        TextView meterValueView = findViewById(R.id.meterNameMsrmnt);
         dateView = findViewById(R.id.editMsrmntDate);
         meterstandView = findViewById(R.id.editMeterstand);
         Button saveButton = findViewById(R.id.buttonSaveMsrmnt);
@@ -96,7 +87,7 @@ public class EditMeasurement extends AppCompatActivity implements NewDatePickerI
             iDToUpdate = editIntent.getIntExtra(StaticData.EXTRA_INTENT_KEY_ID,
                     StaticData.ITEM_NOT_FOUND);
             // Bepaal geselecteerd item obv meegegeven ID
-            msrmntToUpdate = (Measurement) viewModel.getMsrmntById(new IDNumber(iDToUpdate));
+            Measurement msrmntToUpdate = (Measurement) viewModel.getMsrmntById(new IDNumber(iDToUpdate));
             // Locatie en meter
             Location locMsrmntToUpd = viewModel.getLocationById(msrmntToUpdate.getMeterLocationId());
             Meter meterMsrmntToUpd = viewModel.getMeterById(msrmntToUpdate.getMeterId());

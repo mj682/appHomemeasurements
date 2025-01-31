@@ -75,20 +75,20 @@
         android:id="@+id/msrmnt_date_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginLeft="24dp"
+        android:layout_marginTop="16dp"
         android:fontFamily="monospace"
-        android:text="@string/datumLabel"
-        android:textSize="12sp"
+        android:text="@string/label_date"
+        android:textSize="10sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button_new_msrmnt"
-        android:layout_marginLeft="24dp" />
+        app:layout_constraintTop_toBottomOf="@+id/spinner_meter" />
 
     <TextView
         android:id="@+id/msrmnt_meterstand_header"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="monospace"
-        android:text="@string/meterstandLabel"
+        android:text="@string/label_meterstand"
         android:textSize="12sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/msrmnt_date_header"
         app:layout_constraintStart_toEndOf="@+id/msrmnt_date_header"
@@ -129,12 +129,16 @@
 
     <Button
         android:id="@+id/button_new_msrmnt"
-        android:layout_width="88dp"
-        android:layout_height="78dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginRight="8dp"
         android:text="@string/button_meting_toevoegen"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/spinner_location"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginLeft="16dp" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

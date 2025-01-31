@@ -87,10 +87,12 @@ public class ListEntitiesFragment extends Fragment {
                 break;
         }
 
+/*
         // Als er nog geen items zijn, melding in list zetten
         if (itemList.size() == 0){
             itemList.add(0, new ListItemHelper("Er zijn nog geen items !", "", new IDNumber(0)));
         }
+*/
 
         listEntitiesAdapter.setItemList(itemList);
 

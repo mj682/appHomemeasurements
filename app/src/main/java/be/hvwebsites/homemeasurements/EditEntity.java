@@ -23,12 +23,7 @@ import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
 
 public class EditEntity extends AppCompatActivity {
     private EntitiesViewModel viewModel;
-    private TextView instruction;
     private String entityType = "";
-    private String action = "";
-    private String locationSelection = "";
-    private String meterSelection = "";
-    private int idToUpdate;
     // TODO: nog te customiseren
     private EditText dateView;
     private TextView labelValue1View;
@@ -42,29 +37,16 @@ public class EditEntity extends AppCompatActivity {
 
         // Get a viewmodel from the viewmodelproviders
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
+
         // Basis directory definitie
-//        String baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
         String baseDir = getBaseContext().getFilesDir().getAbsolutePath();
-        // Initialize viewmodel mt basis directory (data wordt opgehaald in viewmodel)
-        ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
-        if (viewModelStatus.getReturnCode() == 0) {
-            // Files gelezen
-        } else if (viewModelStatus.getReturnCode() == 100) {
-            Toast.makeText(EditEntity.this,
-                    viewModelStatus.getReturnMessage(),
-                    Toast.LENGTH_LONG).show();
-        } else {
-            Toast.makeText(EditEntity.this,
-                    "Ophalen data is mislukt",
-                    Toast.LENGTH_LONG).show();
-        }
 
         // Intent bekijken vr action en entity
         Intent editIntent = getIntent();
-        action = editIntent.getStringExtra(StaticData.EXTRA_INTENT_KEY_ACTION);
+        String action = editIntent.getStringExtra(StaticData.EXTRA_INTENT_KEY_ACTION);
         entityType = editIntent.getStringExtra(SpecificData.ENTITY_TYPE);
-        locationSelection = editIntent.getStringExtra(SpecificData.LOCATION_SPIN);
-        meterSelection = editIntent.getStringExtra(SpecificData.METER_SPIN);
+        String locationSelection = editIntent.getStringExtra(SpecificData.LOCATION_SPIN);
+        String meterSelection = editIntent.getStringExtra(SpecificData.METER_SPIN);
 
         // entitytype in cookie steken, om back arrows te ondersteunen
         CookieRepository cookieRepository = new CookieRepository(baseDir);
@@ -76,13 +58,30 @@ public class EditEntity extends AppCompatActivity {
         locCookie.setCookieValue(entityType);
         cookieRepository.addCookie(locCookie);
 
+        // Initialize viewmodel mt data vh entitytype
+        ReturnInfo viewModelStatus = new ReturnInfo(0);
+        if (entityType.equals(SpecificData.ENTITY_TYPE_1)){
+            viewModelStatus = viewModel.initLocations(baseDir);
+        } else if (entityType.equals(SpecificData.ENTITY_TYPE_2)){
+            viewModelStatus = viewModel.initMeters(baseDir);
+        }
+        if (viewModelStatus.getReturnCode() < 0) {
+            Toast.makeText(EditEntity.this, "Ophalen data is mislukt",
+                    Toast.LENGTH_LONG).show();
+        }
+        if (viewModelStatus.getReturnMessage().length() > 0){
+            Toast.makeText(EditEntity.this, viewModelStatus.getReturnMessage()
+                    ,Toast.LENGTH_LONG).show();
+        }
+
         // Instruction invullen
-        instruction = (TextView) findViewById(R.id.instructionNewItem);
+        TextView instruction = (TextView) findViewById(R.id.instructionNewItem);
 
         // Bundle voorbereiden om mee te geven aan fragment
         Bundle fragmentBundle = new Bundle();
         fragmentBundle.putString(StaticData.EXTRA_INTENT_KEY_ACTION, action);
 
+        int idToUpdate;
         switch (entityType) {
             case SpecificData.ENTITY_TYPE_1:
                 if (action.equals(StaticData.ACTION_NEW)) {

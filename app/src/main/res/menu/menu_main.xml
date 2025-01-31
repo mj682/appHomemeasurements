@@ -6,7 +6,7 @@
 
     <item
         android:id="@+id/menu_instellingen"
-        android:title="@string/instellingen" />
+        android:title="@string/menu_item_instellingen" />
 
     <item
         android:id="@+id/menu_beheer_locaties"
