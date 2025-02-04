@@ -27,6 +27,7 @@
         android:layout_marginRight="16dp"
         android:layout_marginBottom="16dp"
         android:contentDescription="@string/add_content_description"
+        android:longClickable="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:srcCompat="@drawable/ic_baseline_add_24"
@@ -36,26 +37,24 @@
         android:id="@+id/spinnerForMeter"
         android:layout_width="211dp"
         android:layout_height="19dp"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="16dp"
         app:layout_constraintStart_toEndOf="@+id/listHeader"
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentListEntities"
-        android:layout_width="0dp"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_list_entities"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spinnerForMeter">
-    </androidx.fragment.app.FragmentContainerView>
-
-
+        app:layout_constraintTop_toBottomOf="@+id/listHeader"
+        tools:ignore="MissingConstraints"
+        tools:listitem="@layout/list_manage_entities_item" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

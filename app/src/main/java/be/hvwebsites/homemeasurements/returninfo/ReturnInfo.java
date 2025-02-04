@@ -6,6 +6,7 @@ public class ReturnInfo {
 
     public ReturnInfo(int returnCode) {
         this.returnCode = returnCode;
+        this.returnMessage = "ok";
     }
 
     public int getReturnCode() {

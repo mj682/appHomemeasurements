@@ -24,5 +24,8 @@
         android:id="@+id/menu_beheer_kosten"
         android:title="Beheer Kosten" />
 
+    <item
+        android:id="@+id/menu_exit"
+        android:title="Exit app" />
 
 </menu>

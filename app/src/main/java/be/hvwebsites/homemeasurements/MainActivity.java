@@ -262,6 +262,9 @@ public class MainActivity extends AppCompatActivity {
                 mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_2);
                 startActivity(mainIntent);
                 return true;
+            case R.id.menu_exit:
+                // Exit app
+                finish();
             default:
                 // Do nothing
         }

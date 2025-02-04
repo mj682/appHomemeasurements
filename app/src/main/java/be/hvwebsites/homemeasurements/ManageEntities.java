@@ -25,7 +25,6 @@ import java.util.List;
 import be.hvwebsites.homemeasurements.adapters.NothingSelectedSpinnerAdapter;
 import be.hvwebsites.homemeasurements.adapters.TextItemListAdapter;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
-import be.hvwebsites.homemeasurements.fragments.ListEntitiesFragment;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
 import be.hvwebsites.homemeasurements.repositories.CookieRepository;
@@ -38,6 +37,7 @@ public class ManageEntities extends AppCompatActivity {
     // Device
     private final String deviceModel = Build.MODEL;
     private EntitiesViewModel viewModel;
+    private List<ListItemHelper> itemList = new ArrayList<>();
     private String entityType = "";
     private String locationSelection = "";
 
@@ -45,6 +45,13 @@ public class ManageEntities extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_manage_entities);
+
+        // Recyclerview definieren
+        RecyclerView recyclerView = findViewById(R.id.recycler_list_entities);
+        TextItemListAdapter listEntitiesAdapter = new TextItemListAdapter(this);
+        recyclerView.setAdapter(listEntitiesAdapter);
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
+        recyclerView.setLayoutManager(linearLayoutManager);
 
         // Spinner deactiveren, wordt terug geactiveerd voor meter
         Spinner locationForMeterSpinner = (Spinner) findViewById(R.id.spinnerForMeter);
@@ -85,21 +92,12 @@ public class ManageEntities extends AppCompatActivity {
                     ,Toast.LENGTH_LONG).show();
         }
 
-        // Bundle voorbereiden om mee te geven aan fragment
-        Bundle fragmentBundle = new Bundle();
-
         // Entity specifics
         TextView labelColHead1 = findViewById(R.id.listHeader);
-        // TODO: hier krijg ik soms een nullpointerexception ?
         switch (entityType){
             case SpecificData.ENTITY_TYPE_1:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T1);
                 labelColHead1.setText(SpecificData.HEAD_LIST_ACTIVITY_T1);
-/*
-                if (!viewModel.locationsEmpty()){
-                    itemList.addAll(viewModel.getLocationItemList());
-                }
-*/
                 break;
             case SpecificData.ENTITY_TYPE_2:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T2);
@@ -139,15 +137,13 @@ public class ManageEntities extends AppCompatActivity {
                         locationSelection = String.valueOf(parent.getItemAtPosition(position));
                         viewModel.setSpinnerSelection(locationSelection);
                         if (viewModel.getLocationByName(locationSelection) != null){
-                            // Hier moet location meegegevern worden aan fragment
-                            fragmentBundle.putString(SpecificData.ENTITY_TYPE_1, locationSelection);
-/*
+                            // Haal meters op die bij een locatie horen
                             itemList.clear();
                             itemList.addAll(viewModel.getMeterItemList(
                                     viewModel.getLocationByName(locationSelection)));
-                            adapter.setEntityType(entityType);
-                            adapter.setItemList(itemList);
-*/
+                            listEntitiesAdapter.setEntityType(entityType);
+                            listEntitiesAdapter.setItemList(itemList);
+
                         }
                     }
                     @Override
@@ -157,39 +153,43 @@ public class ManageEntities extends AppCompatActivity {
                 break;
         }
 
-        fragmentBundle.putString(SpecificData.ENTITY_TYPE, entityType);
-
-        // Creeer fragment vr gepaste recyclerview
-        if (savedInstanceState == null ){
-            getSupportFragmentManager().beginTransaction()
-                    .setReorderingAllowed(true)
-                    .add(R.id.fragmentListEntities, ListEntitiesFragment.class, fragmentBundle)
-                    .commit();
-        }
-
         // FloatingActionButton
         FloatingActionButton fab = findViewById(R.id.fab_manage_entities);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                addNewItem();
+/*
                 Intent manIntent = new Intent(ManageEntities.this, EditEntity.class);
                 manIntent.putExtra(SpecificData.ENTITY_TYPE, entityType);
                 manIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
                 manIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
                 startActivity(manIntent);
+*/
             }
         });
 
-/*
-        // Recyclerview definieren
-        RecyclerView recyclerView = findViewById(R.id.recycler_manage_entities);
-        final TextItemListAdapter adapter = new TextItemListAdapter(this);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        itemList.clear();
-*/
+        // Vullen recyclerview vlgns entity type
+        switch (entityType){
+            case SpecificData.ENTITY_TYPE_1:
+                // Vullen met locations
+                if (!viewModel.locationsEmpty()){
+                    itemList.addAll(viewModel.getLocationItemList());
+                }else {
+                    addNewItem();
+                }
+                break;
+            case SpecificData.ENTITY_TYPE_2:
+                // Als het over meters gaat, dan moet de location gekend zijn
+                // Vullen met meters die bij de location horen
+                if (viewModel.getMeterList().size() > 0){
+                    itemList.addAll(viewModel.getMeterItemList(viewModel.getLocationByName(locationSelection)));
+                }
+                break;
+            default:
+                break;
+        }
 
-/*
         // om te kunnen swipen in de recyclerview ; swippen == deleten
         ItemTouchHelper helper = new ItemTouchHelper(
                 new ItemTouchHelper.SimpleCallback(0,
@@ -226,13 +226,20 @@ public class ManageEntities extends AppCompatActivity {
                                 break;
                         }
                         // Refresh recyclerview
-                        adapter.setEntityType(entityType);
-                        adapter.setItemList(itemList);
+                        listEntitiesAdapter.setEntityType(entityType);
+                        listEntitiesAdapter.setItemList(itemList);
                     }
                 });
         helper.attachToRecyclerView(recyclerView);
-        adapter.setEntityType(entityType);
-        adapter.setItemList(itemList);
-*/
+        listEntitiesAdapter.setEntityType(entityType);
+        listEntitiesAdapter.setItemList(itemList);
+    }
+
+    private void addNewItem(){
+        Intent manIntent = new Intent(ManageEntities.this, EditEntity.class);
+        manIntent.putExtra(SpecificData.ENTITY_TYPE, entityType);
+        manIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
+        manIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
+        startActivity(manIntent);
     }
 }
