@@ -66,10 +66,10 @@ public class MainActivity extends AppCompatActivity {
         meterSelection = cookieRepository.getCookieValueFromLabel(SpecificData.METER_SPIN);
 
         // Recyclerview definieren
-        RecyclerView recyclerView = findViewById(R.id.recycler_measurements);
-        final TextItemListAdapter adapter = new TextItemListAdapter(this);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        RecyclerView recyclerVMain = findViewById(R.id.recycler_measurements);
+        final TextItemListAdapter adapterRecycMain = new TextItemListAdapter(this);
+        recyclerVMain.setAdapter(adapterRecycMain);
+        recyclerVMain.setLayoutManager(new LinearLayoutManager(this));
 
         // Location spinner definieren
         Spinner locationSpinner = (Spinner) findViewById(R.id.spinner_location);
@@ -122,8 +122,8 @@ public class MainActivity extends AppCompatActivity {
         Meter meterSelect = viewModel.getMeterByNameForLocation(meterSelection, locSelection);
         itemList.clear();
         itemList.addAll(viewModel.getMeasurementsforMeter(locSelection, meterSelect));
-        adapter.setEntityType(SpecificData.ENTITY_TYPE_3);
-        adapter.setItemList(itemList);
+        adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+        adapterRecycMain.setItemList(itemList);
         if (itemList == null){
             Toast.makeText(this,
                     SpecificData.NO_MEASUREMENTS_YET,
@@ -160,8 +160,8 @@ public class MainActivity extends AppCompatActivity {
 
                 // Meting lijst leeg maken of recyclerview clearen
                 itemList.clear();
-                adapter.setEntityType(SpecificData.ENTITY_TYPE_3);
-                adapter.setItemList(itemList);
+                adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+                adapterRecycMain.setItemList(itemList);
                 if (itemList == null){
                     Toast.makeText(MainActivity.this,
                             SpecificData.NO_MEASUREMENTS_YET,
@@ -191,8 +191,8 @@ public class MainActivity extends AppCompatActivity {
                         if (meterSelect != null){
                             itemList.clear();
                             itemList.addAll(viewModel.getMeasurementsforMeter(locSelection, meterSelect));
-                            adapter.setEntityType(SpecificData.ENTITY_TYPE_3);
-                            adapter.setItemList(itemList);
+                            adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+                            adapterRecycMain.setItemList(itemList);
                             if (itemList == null){
                                 Toast.makeText(MainActivity.this,
                                         SpecificData.NO_MEASUREMENTS_YET,

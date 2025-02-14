@@ -40,22 +40,23 @@ public class ManageEntities extends AppCompatActivity {
     private List<ListItemHelper> itemList = new ArrayList<>();
     private String entityType = "";
     private String locationSelection = "";
+    private RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_manage_entities);
 
+        // Spinner deactiveren, wordt terug geactiveerd voor meter
+        Spinner locationForMeterSpinner = (Spinner) findViewById(R.id.spinnerForMeter);
+        locationForMeterSpinner.setVisibility(View.INVISIBLE);
+
         // Recyclerview definieren
-        RecyclerView recyclerView = findViewById(R.id.recycler_list_entities);
+        recyclerView = findViewById(R.id.recycler_list_entities);
         TextItemListAdapter listEntitiesAdapter = new TextItemListAdapter(this);
         recyclerView.setAdapter(listEntitiesAdapter);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
         recyclerView.setLayoutManager(linearLayoutManager);
-
-        // Spinner deactiveren, wordt terug geactiveerd voor meter
-        Spinner locationForMeterSpinner = (Spinner) findViewById(R.id.spinnerForMeter);
-        locationForMeterSpinner.setVisibility(View.INVISIBLE);
 
         // Data ophalen
         // Get a viewmodel from the viewmodelproviders
@@ -154,18 +155,11 @@ public class ManageEntities extends AppCompatActivity {
         }
 
         // FloatingActionButton
-        FloatingActionButton fab = findViewById(R.id.fab_manage_entities);
-        fab.setOnClickListener(new View.OnClickListener() {
+        FloatingActionButton fabManEnt = findViewById(R.id.fab_manage_entities);
+        fabManEnt.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 addNewItem();
-/*
-                Intent manIntent = new Intent(ManageEntities.this, EditEntity.class);
-                manIntent.putExtra(SpecificData.ENTITY_TYPE, entityType);
-                manIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
-                manIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
-                startActivity(manIntent);
-*/
             }
         });
 
