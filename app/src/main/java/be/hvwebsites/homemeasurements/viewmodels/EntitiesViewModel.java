@@ -85,6 +85,9 @@ public class EntitiesViewModel extends AndroidViewModel {
         // Filedefinities
         locationFile = new File(basedir, LOCATION_FILE);
 
+        // Onthoud basedir
+        this.basedir = basedir;
+
         // Ophalen Locaties
         repository = new FlexiRepository(locationFile);
         locationList.addAll(getLocationsFromDataList(repository.getDataList()));

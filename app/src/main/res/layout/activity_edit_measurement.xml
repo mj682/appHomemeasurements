@@ -14,7 +14,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_instruction_new_item"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/labelNameLocationMsrmnt"
@@ -24,7 +25,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_location"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/instructionNewMsrmnt" />
+        app:layout_constraintTop_toBottomOf="@+id/instructionNewMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <Button
         android:id="@+id/buttonSaveMsrmnt"
@@ -34,7 +36,8 @@
         android:layout_marginTop="32dp"
         android:text="@string/save_button"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editMeterstand" />
+        app:layout_constraintTop_toBottomOf="@+id/editMeterstand"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/labelNameMeterMsrmnt"
@@ -44,7 +47,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_meter"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/labelNameLocationMsrmnt" />
+        app:layout_constraintTop_toBottomOf="@+id/labelNameLocationMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/locationNameMsrmnt"
@@ -53,7 +57,8 @@
         android:layout_marginStart="16dp"
         android:text="@string/label_location"
         app:layout_constraintBaseline_toBaselineOf="@+id/labelNameLocationMsrmnt"
-        app:layout_constraintStart_toEndOf="@+id/labelNameLocationMsrmnt" />
+        app:layout_constraintStart_toEndOf="@+id/labelNameLocationMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/meterNameMsrmnt"
@@ -63,7 +68,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_meter"
         app:layout_constraintStart_toEndOf="@+id/labelNameMeterMsrmnt"
-        app:layout_constraintTop_toBottomOf="@+id/locationNameMsrmnt" />
+        app:layout_constraintTop_toBottomOf="@+id/locationNameMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/labelDateMsrmnt"
@@ -73,7 +79,8 @@
         android:layout_marginTop="32dp"
         android:text="@string/label_date"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/labelNameMeterMsrmnt" />
+        app:layout_constraintTop_toBottomOf="@+id/labelNameMeterMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <EditText
         android:id="@+id/editMsrmntDate"
@@ -85,7 +92,8 @@
         android:hint="@string/hint_click"
         android:inputType="date"
         app:layout_constraintBaseline_toBaselineOf="@+id/labelDateMsrmnt"
-        app:layout_constraintStart_toEndOf="@+id/labelDateMsrmnt" />
+        app:layout_constraintStart_toEndOf="@+id/labelDateMsrmnt"
+        android:layout_marginLeft="16dp" />
 
     <TextView
         android:id="@+id/labelMeterstand"
@@ -95,7 +103,8 @@
         android:layout_marginTop="16dp"
         android:text="@string/label_meterstand"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/editMsrmntDate" />
+        app:layout_constraintTop_toBottomOf="@+id/editMsrmntDate"
+        android:layout_marginLeft="16dp" />
 
     <EditText
         android:id="@+id/editMeterstand"
@@ -107,7 +116,8 @@
         android:hint="@string/hint_vul_meterstand_in"
         android:inputType="numberDecimal"
         app:layout_constraintBaseline_toBaselineOf="@+id/labelMeterstand"
-        app:layout_constraintStart_toEndOf="@+id/labelMeterstand" />
+        app:layout_constraintStart_toEndOf="@+id/labelMeterstand"
+        android:layout_marginLeft="16dp" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

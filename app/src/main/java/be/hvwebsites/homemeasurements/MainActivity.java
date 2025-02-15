@@ -12,8 +12,10 @@ import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,6 +27,7 @@ import be.hvwebsites.homemeasurements.adapters.TextItemListAdapter;
 import be.hvwebsites.homemeasurements.constants.SpecificData;
 import be.hvwebsites.homemeasurements.entities.Location;
 import be.hvwebsites.homemeasurements.entities.Meter;
+import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.helpers.ListItemHelper;
 import be.hvwebsites.homemeasurements.repositories.Cookie;
 import be.hvwebsites.homemeasurements.repositories.CookieRepository;
@@ -74,8 +77,8 @@ public class MainActivity extends AppCompatActivity {
         // Location spinner definieren
         Spinner locationSpinner = (Spinner) findViewById(R.id.spinner_location);
         ArrayAdapter<String> locSpinAdapter = new ArrayAdapter(this,
-                android.R.layout.simple_spinner_item);
-        locSpinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                R.layout.spinner_location_layout);
+        locSpinAdapter.setDropDownViewResource(R.layout.spinner_location_layout);
         // Spinner vullen met locations
         List<String> locationNameList = viewModel.getLocationNameList();
         if (locationNameList.size() == 0){
@@ -86,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
         }
         locSpinAdapter.addAll(locationNameList);
         int locationIndex = getListIndexByName(locationSelection, locationNameList);
-        // Als er al een locationSelection is moet die ingevuld worden in de spinner
+        // Als er al een locationSelection is moet die geselecteerd worden in de spinner
         if (locationIndex != StaticData.ITEM_NOT_FOUND){
             // animate parameter met false staan om het onnodig afvuren vd spinner tegen te gaan
             locationSpinner.setSelection(locationIndex, false);
@@ -95,8 +98,8 @@ public class MainActivity extends AppCompatActivity {
         // Meter spinner definieren
         Spinner meterSpinner = (Spinner) findViewById(R.id.spinner_meter);
         ArrayAdapter<String> meterSpinAdapter = new ArrayAdapter(this,
-                android.R.layout.simple_spinner_item);
-        meterSpinAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                R.layout.spinner_meter_layout);
+        meterSpinAdapter.setDropDownViewResource(R.layout.spinner_meter_layout);
         // Spinner vullen met meters
         Location location = viewModel.getLocationByName(locationSelection);
         List<String> meterNameList = new ArrayList<>();
@@ -236,6 +239,39 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        // om te kunnen swipen in de recyclerview ; swippen == deleten
+        ItemTouchHelper helper = new ItemTouchHelper(
+                new ItemTouchHelper.SimpleCallback(0,
+                        ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+                    @Override
+                    public boolean onMove(@NonNull RecyclerView recyclerView,
+                                          @NonNull RecyclerView.ViewHolder viewHolder,
+                                          @NonNull RecyclerView.ViewHolder target) {
+                        return false;
+                    }
+                    @Override
+                    public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
+                        Toast.makeText(MainActivity.this,
+                                "Deleting item ... ",
+                                Toast.LENGTH_LONG).show();
+                        // Bepalen meting IDNumber to be deleted
+                        int position = viewHolder.getAdapterPosition();
+                        IDNumber idNumberToBeDeleted = itemList.get(position).getItemID();
+                        // Leegmaken itemlist
+                        itemList.clear();
+                        // Delete vlgns entity type
+                        viewModel.deleteMsrmntByID(idNumberToBeDeleted);
+                        itemList.addAll(viewModel.getMeasurementsforMeter(locSelection, meterSelect));
+                        // Refresh recyclerview
+//                        adapterRecycMain.setEntityType(entityType);
+                        adapterRecycMain.setItemList(itemList);
+                    }
+                });
+        helper.attachToRecyclerView(recyclerVMain);
+        adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+        adapterRecycMain.setItemList(itemList);
+
     }
 
     @Override
