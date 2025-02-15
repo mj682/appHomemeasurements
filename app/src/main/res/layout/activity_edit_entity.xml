@@ -7,13 +7,14 @@
 
     <TextView
         android:id="@+id/instructionNewItem"
-        android:layout_width="93dp"
-        android:layout_height="18dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
         android:text="@string/label_instruction_new_item"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginLeft="16dp" />
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentEntity"

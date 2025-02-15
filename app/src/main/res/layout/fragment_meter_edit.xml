@@ -42,6 +42,8 @@
         android:id="@+id/editNameMeter"
         android:layout_width="161dp"
         android:layout_height="36dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
         android:autofillHints=""
         android:ems="10"
         android:hint="@string/entity_name_hint"
@@ -49,8 +51,7 @@
         android:textSize="14sp"
         app:layout_constraintBaseline_toBaselineOf="@+id/labelNameMeter"
         app:layout_constraintStart_toEndOf="@id/labelNameMeter"
-        android:layout_marginLeft="16dp"
-        android:layout_marginStart="16dp" />
+        tools:ignore="TextContrastCheck,TouchTargetSizeCheck" />
 
     <TextView
         android:id="@+id/labelNut"
@@ -65,20 +66,21 @@
 
     <RadioGroup
         android:id="@+id/nutgroup"
-        android:layout_width="341dp"
-        android:layout_height="73dp"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
         android:layout_marginTop="16dp"
         app:layout_constraintStart_toEndOf="@+id/labelNut"
-        app:layout_constraintTop_toBottomOf="@+id/editNameMeter"
-        android:layout_marginLeft="16dp"
-        android:layout_marginStart="16dp">
+        app:layout_constraintTop_toBottomOf="@+id/editNameMeter">
 
         <RadioButton
             android:id="@+id/radioButton1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/radiobutton_text"
-            android:textSize="14sp" />
+            android:textSize="14sp"
+            tools:ignore="DuplicateSpeakableTextCheck" />
 
         <RadioButton
             android:id="@+id/radioButton2"
@@ -88,8 +90,9 @@
     </RadioGroup>
 
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:id="@+id/linearLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:orientation="vertical"
         app:layout_constraintStart_toStartOf="parent"
@@ -97,7 +100,7 @@
 
         <LinearLayout
             android:id="@+id/tariefGroup"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:orientation="horizontal"
@@ -107,51 +110,53 @@
                 android:id="@+id/labelTypeMeter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginLeft="16dp"
                 android:layout_marginTop="16dp"
                 android:text="@string/type_meter_label"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/nutgroup"
-                android:layout_marginLeft="16dp"
-                android:layout_marginStart="16dp" />
+                app:layout_constraintTop_toBottomOf="@+id/nutgroup" />
 
             <RadioGroup
                 android:id="@+id/typeMeterGroup"
-                android:layout_width="280dp"
-                android:layout_height="107dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginLeft="16dp"
                 android:layout_marginTop="16dp"
                 app:layout_constraintStart_toEndOf="@+id/labelTypeMeter"
-                app:layout_constraintTop_toBottomOf="@+id/nutgroup"
-                android:layout_marginLeft="16dp"
-                android:layout_marginStart="16dp">
+                app:layout_constraintTop_toBottomOf="@+id/nutgroup">
 
                 <RadioButton
                     android:id="@+id/radioButton3"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/radiobutton_text" />
 
                 <RadioButton
                     android:id="@+id/radioButton4"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/radiobutton_text" />
 
                 <RadioButton
                     android:id="@+id/radioButton5"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/radiobutton_text" />
             </RadioGroup>
         </LinearLayout>
-
-        <Button
-            android:id="@+id/buttonSaveMeter"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginLeft="16dp"
-            android:layout_marginTop="16dp"
-            android:text="@string/save_button"
-            android:layout_marginStart="16dp" />
     </LinearLayout>
+
+    <Button
+        android:id="@+id/buttonSaveMeter"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginLeft="8dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/save_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

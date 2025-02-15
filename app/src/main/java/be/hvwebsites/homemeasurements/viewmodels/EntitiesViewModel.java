@@ -85,7 +85,7 @@ public class EntitiesViewModel extends AndroidViewModel {
         // Filedefinities
         locationFile = new File(basedir, LOCATION_FILE);
 
-        // Onthoud basedir
+        // Onthoud basedir ; wordt gebruikt voor cookies in de fragments
         this.basedir = basedir;
 
         // Ophalen Locaties

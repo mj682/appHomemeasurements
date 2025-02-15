@@ -176,7 +176,8 @@ public class ManageEntities extends AppCompatActivity {
             case SpecificData.ENTITY_TYPE_2:
                 // Als het over meters gaat, dan moet de location gekend zijn
                 // Vullen met meters die bij de location horen
-                if (viewModel.getMeterList().size() > 0){
+                if ((viewModel.getMeterList().size() > 0)
+                && (!locationSelection.equals(String.valueOf(StaticData.ITEM_NOT_FOUND)))){
                     itemList.addAll(viewModel.getMeterItemList(viewModel.getLocationByName(locationSelection)));
                 }
                 break;
