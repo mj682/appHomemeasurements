@@ -42,6 +42,7 @@ public class MainActivity extends AppCompatActivity {
     private List<ListItemHelper> itemList = new ArrayList<>();
     private String locationSelection = String.valueOf(StaticData.ITEM_NOT_FOUND);
     private String meterSelection = String.valueOf(StaticData.ITEM_NOT_FOUND);
+    private String fileBase;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -297,6 +298,12 @@ public class MainActivity extends AppCompatActivity {
                 // ga naar activity ManageEntities vr meters
                 mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_2);
                 startActivity(mainIntent);
+                return true;
+            case R.id.menu_initiate_bt:
+                // Initiate bluetooth communication
+                Intent btIntent = new Intent(MainActivity.this, BluetoothCom.class);
+                mainIntent.putExtra(StaticData.EXTRA_INTENT_KEY_FILE_BASE, fileBase);
+                startActivity(btIntent);
                 return true;
             case R.id.menu_exit:
                 // Exit app

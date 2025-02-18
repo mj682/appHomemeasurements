@@ -25,6 +25,11 @@
         android:title="Beheer Kosten" />
 
     <item
+        android:id="@+id/menu_initiate_bt"
+        android:title="Bluetooth communication"
+        app:showAsAction="never"/>
+
+    <item
         android:id="@+id/menu_exit"
         android:title="Exit app" />
 
