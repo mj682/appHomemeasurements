@@ -5,9 +5,9 @@ public class SpecificData {
     public static final String BUTTON_AANPASSEN = "Aanpassen";
 
     public static final String ENTITY_TYPE = "entitytype";
-    public static final String ENTITY_TYPE_1 = "location";
-    public static final String ENTITY_TYPE_2 = "meter";
-    public static final String ENTITY_TYPE_3 = "measurements";
+    public static final String ENTITY_NAME_1 = "location";
+    public static final String ENTITY_NAME_2 = "meter";
+    public static final String ENTITY_NAME_3 = "measurements";
 
     public static final String TITLE_LIST_ACTIVITY_T1 = "Beheer Locaties";
     public static final String TITLE_LIST_ACTIVITY_T2 = "Beheer Meters";

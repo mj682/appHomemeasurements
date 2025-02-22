@@ -83,7 +83,7 @@ public class LocationEditFragment extends Fragment {
                 }
                 viewModel.storeLocations();
                 Intent replyIntent = new Intent(getContext(), ManageEntities.class);
-                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_1);
+                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_1);
                 startActivity(replyIntent);
             }
         });

@@ -1,5 +1,7 @@
 package be.hvwebsites.homemeasurements.entities;
 
+import java.util.List;
+
 import be.hvwebsites.homemeasurements.helpers.DateString;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 
@@ -21,6 +23,14 @@ public class Measurement {
     public Measurement(String fileLine){
         super();
         convertFromFileLine(fileLine);
+    }
+
+    public Measurement(List<String> inStrings){
+        entityId = new IDNumber(inStrings.get(0));
+        meterLocationId = new IDNumber(inStrings.get(1));
+        meterId = new IDNumber(inStrings.get(2));
+        measurementDate = new DateString(inStrings.get(3));
+        measurementValue = Double.parseDouble(inStrings.get(4));
     }
 
     public void setMeasurement(Measurement inMeasurement){

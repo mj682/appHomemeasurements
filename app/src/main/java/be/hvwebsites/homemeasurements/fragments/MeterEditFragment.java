@@ -232,7 +232,7 @@ public class MeterEditFragment extends Fragment {
                 viewModel.storeMeters();
                 // Terug gaan nr lijst
                 Intent replyIntent = new Intent(getContext(), ManageEntities.class);
-                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_2);
+                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_2);
                 replyIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
                 startActivity(replyIntent);
             }

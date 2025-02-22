@@ -79,9 +79,9 @@ public class ManageEntities extends AppCompatActivity {
 
         // Initialize viewmodel mt data vh entitytype
         ReturnInfo viewModelStatus = new ReturnInfo(0);
-        if (entityType.equals(SpecificData.ENTITY_TYPE_1)){
+        if (entityType.equals(SpecificData.ENTITY_NAME_1)){
             viewModelStatus = viewModel.initLocations(baseDir);
-        } else if (entityType.equals(SpecificData.ENTITY_TYPE_2)){
+        } else if (entityType.equals(SpecificData.ENTITY_NAME_2)){
             viewModelStatus = viewModel.initMeters(baseDir);
         }
         if (viewModelStatus.getReturnCode() < 0) {
@@ -96,11 +96,11 @@ public class ManageEntities extends AppCompatActivity {
         // Entity specifics
         TextView labelColHead1 = findViewById(R.id.listHeader);
         switch (entityType){
-            case SpecificData.ENTITY_TYPE_1:
+            case SpecificData.ENTITY_NAME_1:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T1);
                 labelColHead1.setText(SpecificData.HEAD_LIST_ACTIVITY_T1);
                 break;
-            case SpecificData.ENTITY_TYPE_2:
+            case SpecificData.ENTITY_NAME_2:
                 setTitle(SpecificData.TITLE_LIST_ACTIVITY_T2);
                 // Column head invullen
                 labelColHead1.setText(SpecificData.HEAD_LIST_ACTIVITY_T2);
@@ -165,7 +165,7 @@ public class ManageEntities extends AppCompatActivity {
 
         // Vullen recyclerview vlgns entity type
         switch (entityType){
-            case SpecificData.ENTITY_TYPE_1:
+            case SpecificData.ENTITY_NAME_1:
                 // Vullen met locations
                 if (!viewModel.locationsEmpty()){
                     itemList.addAll(viewModel.getLocationItemList());
@@ -173,7 +173,7 @@ public class ManageEntities extends AppCompatActivity {
                     addNewItem();
                 }
                 break;
-            case SpecificData.ENTITY_TYPE_2:
+            case SpecificData.ENTITY_NAME_2:
                 // Als het over meters gaat, dan moet de location gekend zijn
                 // Vullen met meters die bij de location horen
                 if ((viewModel.getMeterList().size() > 0)
@@ -207,11 +207,11 @@ public class ManageEntities extends AppCompatActivity {
                         itemList.clear();
                         // Delete vlgns entity type
                         switch (entityType){
-                            case SpecificData.ENTITY_TYPE_1:
+                            case SpecificData.ENTITY_NAME_1:
                                 viewModel.deleteLocationByID(idNumberToBeDeleted);
                                 itemList.addAll(viewModel.getLocationItemList());
                                 break;
-                            case SpecificData.ENTITY_TYPE_2:
+                            case SpecificData.ENTITY_NAME_2:
                                 // delete ve meter
                                 viewModel.deleteMeterByID(idNumberToBeDeleted);
                                 // ophalen een lijst mt metrnamen

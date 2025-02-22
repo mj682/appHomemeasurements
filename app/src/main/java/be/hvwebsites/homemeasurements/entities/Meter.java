@@ -1,5 +1,7 @@
 package be.hvwebsites.homemeasurements.entities;
 
+import java.util.List;
+
 import be.hvwebsites.homemeasurements.constants.ElectricityPriceType;
 import be.hvwebsites.homemeasurements.constants.HomeService;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
@@ -23,6 +25,14 @@ public class Meter {
 
     public Meter(String fileLine){
         convertFromFileLine(fileLine);
+    }
+
+    public Meter(List<String> inStrings){
+        entityId = new IDNumber(inStrings.get(0));
+        entityName = inStrings.get(1);
+        meterLocationId = new IDNumber(inStrings.get(2));
+        convertStringToHS(inStrings.get(3));
+        convertStringToEPT(inStrings.get(4));
     }
 
     public void setMeter(Meter inMeter){
@@ -49,6 +59,8 @@ public class Meter {
                 setMeterLocationId(new IDNumber(fileLineContent[i+1].replace(">", "")));
             }
             if (fileLineContent[i].matches("homeservice.*")){
+                convertStringToHS(fileLineContent[i+1].replace(">", ""));
+/*
                 HomeService water = HomeService.WATER;
                 HomeService electricity = HomeService.ELECTRICITY;
                 HomeService other = HomeService.OTHER;
@@ -60,8 +72,11 @@ public class Meter {
                 }else {
                     setHomeServiceType(other); // default
                 }
+*/
             }
             if (fileLineContent[i].matches("pricetype.*")){
+                convertStringToEPT(fileLineContent[i+1].replace(">", ""));
+/*
                 ElectricityPriceType day = ElectricityPriceType.DAY;
                 ElectricityPriceType night = ElectricityPriceType.NIGHT;
                 ElectricityPriceType xnight = ElectricityPriceType.EXCLUSIVE_NIGHT;
@@ -75,6 +90,7 @@ public class Meter {
                 }else {
                     setElectricityPriceType(day); // default
                 }
+*/
             }
         }
     }
@@ -89,6 +105,37 @@ public class Meter {
                 + "><pricetype><" + getElectricityPriceType().ordinal()
                 + ">";
         return fileLine;
+    }
+
+    private void convertStringToHS(String inString){
+        HomeService water = HomeService.WATER;
+        HomeService electricity = HomeService.ELECTRICITY;
+        HomeService other = HomeService.OTHER;
+
+        int hsInt = Integer.parseInt(inString);
+        if (hsInt == water.ordinal()){
+            setHomeServiceType(water);
+        }else if (hsInt == electricity.ordinal()){
+            setHomeServiceType(electricity);
+        }else {
+            setHomeServiceType(other); // default
+        }
+    }
+
+    private void convertStringToEPT(String inString){
+        ElectricityPriceType day = ElectricityPriceType.DAY;
+        ElectricityPriceType night = ElectricityPriceType.NIGHT;
+        ElectricityPriceType xnight = ElectricityPriceType.EXCLUSIVE_NIGHT;
+        int ptInt = Integer.parseInt(inString);
+        if (ptInt == day.ordinal()){
+            setElectricityPriceType(day);
+        }else if (ptInt == night.ordinal()){
+            setElectricityPriceType(night);
+        }else if (ptInt == xnight.ordinal()){
+            setElectricityPriceType(xnight);
+        }else {
+            setElectricityPriceType(day); // default
+        }
     }
 
     public HomeService getHomeServiceType() {

@@ -38,7 +38,7 @@ public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapte
         private ListViewHolder(View itemView){
             super(itemView);
 
-            if (entityType.equals(SpecificData.ENTITY_TYPE_3)){
+            if (entityType.equals(SpecificData.ENTITY_NAME_3)){
                 textItemView = itemView.findViewById(R.id.msrmnt_item);
             }else {
                 textItemView = itemView.findViewById(R.id.manage_entities_item);
@@ -58,7 +58,7 @@ public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapte
 
             Intent intent;
 
-            if (entityType.equals(SpecificData.ENTITY_TYPE_3)){
+            if (entityType.equals(SpecificData.ENTITY_NAME_3)){
                 intent = new Intent(mContext, EditMeasurement.class);
             }else {
                 intent = new Intent(mContext, EditEntity.class);
@@ -103,7 +103,7 @@ public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapte
     public ListViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView;
 
-        if (entityType.equals(SpecificData.ENTITY_TYPE_3)){
+        if (entityType.equals(SpecificData.ENTITY_NAME_3)){
             itemView = inflater.inflate(R.layout.list_measurement_item, parent, false);
         }else {
             itemView = inflater.inflate(R.layout.list_manage_entities_item, parent, false);
@@ -119,7 +119,7 @@ public class TextItemListAdapter extends RecyclerView.Adapter<TextItemListAdapte
         }else {
             holder.textItemView.setText("No data !");
         }
-        if (entityType.equals(SpecificData.ENTITY_TYPE_3)){
+        if (entityType.equals(SpecificData.ENTITY_NAME_3)){
             holder.textItemView.setTypeface(Typeface.MONOSPACE);
         }
     }

@@ -126,7 +126,7 @@ public class MainActivity extends AppCompatActivity {
         Meter meterSelect = viewModel.getMeterByNameForLocation(meterSelection, locSelection);
         itemList.clear();
         itemList.addAll(viewModel.getMeasurementsforMeter(locSelection, meterSelect));
-        adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+        adapterRecycMain.setEntityType(SpecificData.ENTITY_NAME_3);
         adapterRecycMain.setItemList(itemList);
         if (itemList == null){
             Toast.makeText(this,
@@ -164,7 +164,7 @@ public class MainActivity extends AppCompatActivity {
 
                 // Meting lijst leeg maken of recyclerview clearen
                 itemList.clear();
-                adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+                adapterRecycMain.setEntityType(SpecificData.ENTITY_NAME_3);
                 adapterRecycMain.setItemList(itemList);
                 if (itemList == null){
                     Toast.makeText(MainActivity.this,
@@ -195,7 +195,7 @@ public class MainActivity extends AppCompatActivity {
                         if (meterSelect != null){
                             itemList.clear();
                             itemList.addAll(viewModel.getMeasurementsforMeter(locSelection, meterSelect));
-                            adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+                            adapterRecycMain.setEntityType(SpecificData.ENTITY_NAME_3);
                             adapterRecycMain.setItemList(itemList);
                             if (itemList == null){
                                 Toast.makeText(MainActivity.this,
@@ -228,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
                         && (!meterSelection.equals(String.valueOf(StaticData.ITEM_NOT_FOUND)))){
                     // locatie & meter zijn gekend, er mag een nieuwe meting geregistreerd worden
                     Intent mIntent = new Intent(MainActivity.this, EditMeasurement.class);
-                    mIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_3);
+                    mIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_3);
                     mIntent.putExtra(StaticData.EXTRA_INTENT_KEY_ACTION, StaticData.ACTION_NEW);
                     mIntent.putExtra(SpecificData.LOCATION_SPIN, locationSelection);
                     mIntent.putExtra(SpecificData.METER_SPIN, meterSelection);
@@ -270,7 +270,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
         helper.attachToRecyclerView(recyclerVMain);
-        adapterRecycMain.setEntityType(SpecificData.ENTITY_TYPE_3);
+        adapterRecycMain.setEntityType(SpecificData.ENTITY_NAME_3);
         adapterRecycMain.setItemList(itemList);
 
     }
@@ -291,12 +291,12 @@ public class MainActivity extends AppCompatActivity {
         switch (item.getItemId()) {
             case R.id.menu_beheer_locaties:
                 // ga naar activity ManageEntities vr locaties
-                mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_1);
+                mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_1);
                 startActivity(mainIntent);
                 return true;
             case R.id.menu_beheer_meters:
                 // ga naar activity ManageEntities vr meters
-                mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_2);
+                mainIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_2);
                 startActivity(mainIntent);
                 return true;
             case R.id.menu_initiate_bt:

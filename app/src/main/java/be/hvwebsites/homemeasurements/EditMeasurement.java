@@ -140,7 +140,7 @@ public class EditMeasurement extends AppCompatActivity implements NewDatePickerI
                 viewModel.storeMeasurements();
                 // Ga terug nr Main
                 Intent replyIntent = new Intent(EditMeasurement.this, MainActivity.class);
-                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_TYPE_3);
+                replyIntent.putExtra(SpecificData.ENTITY_TYPE, SpecificData.ENTITY_NAME_3);
                 startActivity(replyIntent);
             }
         });

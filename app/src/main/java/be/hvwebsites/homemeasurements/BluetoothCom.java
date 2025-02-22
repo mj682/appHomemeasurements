@@ -27,24 +27,16 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import be.hvwebsites.homemeasurements.constants.SpecificData;
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 import be.hvwebsites.homemeasurements.returninfo.ReturnInfo;
 import be.hvwebsites.homemeasurements.services.BluetoothService;
 import be.hvwebsites.homemeasurements.services.BtDeviceListActivity;
 import be.hvwebsites.homemeasurements.statics.StaticData;
+import be.hvwebsites.homemeasurements.viewmodels.BlueToothViewModel;
 import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
-import be.hvwebsites.libraryandroid4.helpers.IDNumber;
-import be.hvwebsites.libraryandroid4.returninfo.ReturnInfo;
-import be.hvwebsites.libraryandroid4.statics.StaticData;
-import be.hvwebsites.shopping.constants.SpecificData;
 import be.hvwebsites.shopping.entities.Product;
 import be.hvwebsites.shopping.entities.ProductInShop;
 import be.hvwebsites.shopping.entities.Shop;
-import be.hvwebsites.shopping.services.BluetoothService;
-import be.hvwebsites.shopping.services.BtDeviceListActivity;
-import be.hvwebsites.shopping.viewmodels.BlueToothViewModel;
-import be.hvwebsites.shopping.viewmodels.ShopEntitiesViewModel;
 
 public class BluetoothCom extends AppCompatActivity {
     private static final String TAG = "Bluetooth";
@@ -52,6 +44,8 @@ public class BluetoothCom extends AppCompatActivity {
     private BlueToothViewModel blueToothViewModel;
     private String baseDir;
     private String baseSwitch;
+    private String entityToSend = "";
+    private String entityToReceive = "";
     private String sendMsgProcessStatus = SEND_STATUS_NONE;
     private String receiveMsgProcessStatus = REC_STATUS_NONE;
     private boolean btInitiated = false;
@@ -135,7 +129,7 @@ public class BluetoothCom extends AppCompatActivity {
         Intent newItemIntent = getIntent();
         baseSwitch = newItemIntent.getStringExtra(StaticData.EXTRA_INTENT_KEY_FILE_BASE);
         if (baseSwitch == null){
-            baseSwitch = "SpecificData.BASE_DEFAULT";
+            baseSwitch = StaticData.FILE_BASE_EXTERNAL;
         }
 
         // Start bluetooth
@@ -157,9 +151,9 @@ public class BluetoothCom extends AppCompatActivity {
         // Get a viewmodel from the viewmodelproviders
         statusBar.setText(STATUS_BAR_DATA_OPHALEN);
         viewModel = new ViewModelProvider(this).get(EntitiesViewModel.class);
-        // Todo: Basis directory definitie bepalen
+        // Basis directory definitie bepalen
         baseDir = "";
-        if (baseSwitch.equals("SpecificData.BASE_INTERNAL")){
+        if (baseSwitch.equals(StaticData.FILE_BASE_INTERNAL)){
             baseDir = getBaseContext().getFilesDir().getAbsolutePath();
         }else {
             baseDir = getBaseContext().getExternalFilesDir(null).getAbsolutePath();
@@ -168,7 +162,6 @@ public class BluetoothCom extends AppCompatActivity {
         ReturnInfo viewModelStatus = viewModel.initializeViewModel(baseDir);
         if (viewModelStatus.getReturnCode() == 0) {
             // Files gelezen
-            viewModel.setBaseSwitch(baseSwitch);
             statusBar.setText(STATUS_BAR_DATA_OPGEHAALD);
         } else {
             Toast.makeText(BluetoothCom.this,
@@ -304,11 +297,12 @@ public class BluetoothCom extends AppCompatActivity {
     }
 
     public void acceptBtData(){
-        // Bluetooth data accepteren en stockeren in de bestanden
-        if (blueToothViewModel.getShopListBt().size() > 0){
-            // Er zijn shops te accepteren
-            viewModel.fillShopListWithOtherShopList(blueToothViewModel.getShopListBt());
+        // TODO: Bluetooth data accepteren en stockeren in de eigen bestanden
+        if (blueToothViewModel.getFileString().size() > 0){
+            // TODO: Er zijn fileStrings te accepteren
+//            viewModel.fillShopListWithOtherShopList(blueToothViewModel.getShopListBt());
         }
+/*
         if (blueToothViewModel.getProductListBt().size() > 0){
             // Er zijn producten te accepteren
             viewModel.fillProdListWithOtherProdList(blueToothViewModel.getProductListBt());
@@ -329,6 +323,7 @@ public class BluetoothCom extends AppCompatActivity {
             // Er zijn mealinmeals te accepteren
             viewModel.fillMealInMealListWithOtherList(blueToothViewModel.getMealInMealListBt());
         }
+*/
         boolean debug = true;
     }
 
@@ -362,7 +357,8 @@ public class BluetoothCom extends AppCompatActivity {
         }
 
         // Check that there's actually something to send
-        if (message.length() > 0) {
+        if ((message.length() > 0)
+                && (!entityToSend.equals(StaticData.EMPTY_STRING))) {
             // Get the message bytes and tell the BluetoothService to write
             byte[] send = message.getBytes();
             mBtService.write(send);
@@ -449,21 +445,17 @@ public class BluetoothCom extends AppCompatActivity {
     private void processMsgReceived(String message){
         /** Verwerkt de binnengekomen messages
             Patroon verstuur: <send><files>
-            Patroon2 verstuur: <send><shoplist><0: index in arraylist><shopID><shopnaam>
-            Patroon3 verstuur: <send><endshoplist>
-            Patroon4 verstuur: <send><prodlist><0><productID><productnaam><preferredshopID><toBuy><wanted>
-            Patroon5 verstuur: <send><endprodlist>
-            Patroon6 verstuur: <send><shopprod><0: index in arraylist><shopID><productID>
-            Patroon7 verstuur: <send><endshopprod>
-            Patroon8 verstuur: <send><end>
+            Patroon verstuur: <send><entity><entity name>
+            Patroon verstuur: <send><line><entity><entityId><entityData...>
+            Patroon verstuur: <send><endfiles>
+            Patroon verstuur: <send><end>
             Patroon ontvang: <rec><files>
-            Patroon2 ontvang: <rec><shoplist><0: index in arraylist><shopnaam>
-            Patroon3 ontvang: <rec><endshoplist>
-            Patroon4 ontvang: <rec><prodlist><0: index in arraylist><productnaam>
-            Patroon5 ontvang: <rec><endprodlist>
-            Patroon6 ontvang: <rec><shopprod><0: index in arraylist>
-            Patroon7 ontvang: <rec><endshopprod>
-            Patroon8 ontvang: <rec><end>
+            Patroon ontvang: <rec><entity><entity name>
+            Patroon ontvang: <rec><endline><entity>
+            Patroon ontvang: <rec><endfiles>
+            Patroon ontvang: <rec><end>
+
+         == ontvangt en verwerkt een send msg en verstuurt een rec msg
          */
 
         boolean sendReceived = false;
@@ -481,27 +473,43 @@ public class BluetoothCom extends AppCompatActivity {
             if (sendReceived && btLineContent[i].matches("files.*")){
                 sendMsgProcessStatus = SEND_STATUS_SENDING;
                 // bluetooth bestanden clearen
+                blueToothViewModel.getFileString().clear();
+/*
                 viewModel.getShopListBt().clear();
                 viewModel.getProductListBt().clear();
                 viewModel.getProductInShopListBt().clear();
+*/
+
                 // Versturen van send files ontvangen
                 sendMessage("<rec><files>");
             }
-            if (sendReceived && btLineContent[i].matches("shoplist.*")){
+            if (sendReceived && btLineContent[i].matches("entity.*")){
                 sendMsgProcessStatus = SEND_STATUS_SENDING;
-                // Er volgt een shop uit de shoplist
+                // Het entity dat je ga ontvangen
+                entityToReceive = btLineContent[i+2];
+
+                // Versturen van send files ontvangen
+                sendMessage("<rec><entity>".concat(entityToReceive));
+            }
+            if (sendReceived && btLineContent[i].matches(entityToReceive.concat(".*"))){
+                sendMsgProcessStatus = SEND_STATUS_SENDING;
+                // TODO: Er volgt een lineString ve EntityToReceive, we gaan dit gewoon binnenpakken
+                //  zonder te vertalen. Hoe gaan we dit doen ???? Tot hier 
+                blueToothViewModel.getFileString().add(btLineContent[i+2]);
+
+
+
+/*
                 Shop shopreceived = new Shop();
                 shopreceived.setBtContent(btLineContent[i+2], btLineContent[i+3]);
-/*
-                shopreceived.setEntityId(new IDNumber(btLineContent[i+2].replace(">", "")));
-                shopreceived.setEntityName(btLineContent[i+3].replace(">",""));
-*/
                 // Toevoegen aan de bluetooth shoplist
                 // TODO: blueToothViewModel activeren
                 //blueToothViewModel.getShopListBt().add(shopreceived);
                 // TODO: viewmodel hier verwijderen als blueToothViewmodel geactiveerd wordt
                 viewModel.getShopListBt().add(shopreceived);
-                // Versturen van shops ontvangen <rec><shoplist><0: index in arraylist><shopnaam>
+*/
+
+                // TODO: Versturen van lineString ontvangen <rec><shoplist><0: index in arraylist><shopnaam>
                 int index = Integer.parseInt(btLineContent[i+1].replace(">", ""));
                 String indexString = String.valueOf(index);
                 String msg = "<rec><shoplist><";
@@ -581,6 +589,7 @@ public class BluetoothCom extends AppCompatActivity {
             }
             /**
              ********************************************************** Verwerken vn rec(eive) msgs
+             * == ontvangen ve rec msg en het sturen ve send msg
              * */
             if (btLineContent[i].matches("rec.*")){
                 sendReceived = false;

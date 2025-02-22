@@ -1,5 +1,7 @@
 package be.hvwebsites.homemeasurements.entities;
 
+import java.util.List;
+
 import be.hvwebsites.homemeasurements.helpers.IDNumber;
 
 public class Location {
@@ -17,6 +19,11 @@ public class Location {
 
     public Location(String fileLine){
         convertFromFileLine(fileLine);
+    }
+
+    public Location(List<String> inStrings){
+        entityId = new IDNumber(inStrings.get(0));
+        entityName = inStrings.get(1);
     }
 
     public void setLocation(Location inLocation){

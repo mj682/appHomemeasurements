@@ -60,9 +60,9 @@ public class EditEntity extends AppCompatActivity {
 
         // Initialize viewmodel mt data vh entitytype
         ReturnInfo viewModelStatus = new ReturnInfo(0);
-        if (entityType.equals(SpecificData.ENTITY_TYPE_1)){
+        if (entityType.equals(SpecificData.ENTITY_NAME_1)){
             viewModelStatus = viewModel.initLocations(baseDir);
-        } else if (entityType.equals(SpecificData.ENTITY_TYPE_2)){
+        } else if (entityType.equals(SpecificData.ENTITY_NAME_2)){
             viewModelStatus = viewModel.initMeters(baseDir);
         }
         if (viewModelStatus.getReturnCode() < 0) {
@@ -83,7 +83,7 @@ public class EditEntity extends AppCompatActivity {
 
         int idToUpdate;
         switch (entityType) {
-            case SpecificData.ENTITY_TYPE_1:
+            case SpecificData.ENTITY_NAME_1:
                 if (action.equals(StaticData.ACTION_NEW)) {
                     setTitle(SpecificData.TITLE_NEW_ACTIVITY_T1);
                     instruction.setText(StaticData.INSTRUCTION_ACTION_NEW);
@@ -105,7 +105,7 @@ public class EditEntity extends AppCompatActivity {
                             .commit();
                 }
                 break;
-            case SpecificData.ENTITY_TYPE_2:
+            case SpecificData.ENTITY_NAME_2:
                 fragmentBundle.putString(SpecificData.LOCATION_SPIN, locationSelection);
                 if (action.equals(StaticData.ACTION_NEW)) {
                     setTitle(SpecificData.TITLE_NEW_ACTIVITY_T2);
