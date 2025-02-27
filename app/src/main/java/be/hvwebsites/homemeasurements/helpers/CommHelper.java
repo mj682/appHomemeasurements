@@ -53,4 +53,13 @@ public class CommHelper {
 
         return resultStrings;
     }
+
+    public String packStrings(List<String> inStringList){
+        String resultString = "";
+        for (int i = 0; i < inStringList.size(); i++) {
+            resultString = resultString.concat("<").concat(inStringList.get(i)).concat(">");
+        }
+
+        return resultString;
+    }
 }
