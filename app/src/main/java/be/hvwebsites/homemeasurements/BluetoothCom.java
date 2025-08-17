@@ -114,7 +114,7 @@ public class BluetoothCom extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_bluetooth_com);
+        setContentView(R.layout.activity_communication);
         // Schermvelden definieren
         mConversationView = findViewById(R.id.in);
         statusBar = findViewById(R.id.btStatusBar);

@@ -1,44 +1,14 @@
 package be.hvwebsites.homemeasurements;
 
-import android.Manifest;
-import android.app.Activity;
-import android.bluetooth.BluetoothAdapter;
-import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.view.View;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResult;
-import androidx.activity.result.ActivityResultCallback;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
-import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import be.hvwebsites.homemeasurements.constants.SpecificData;
-import be.hvwebsites.homemeasurements.entities.EntityInterface;
-import be.hvwebsites.homemeasurements.entities.Location;
-import be.hvwebsites.homemeasurements.entities.Measurement;
-import be.hvwebsites.homemeasurements.entities.Meter;
 import be.hvwebsites.homemeasurements.helpers.CommHelper;
 import be.hvwebsites.homemeasurements.returninfo.ReturnInfo;
-import be.hvwebsites.homemeasurements.services.BluetoothService;
-import be.hvwebsites.homemeasurements.services.BtDeviceListActivity;
 import be.hvwebsites.homemeasurements.statics.StaticData;
 import be.hvwebsites.homemeasurements.viewmodels.BlueToothViewModel;
 import be.hvwebsites.homemeasurements.viewmodels.EntitiesViewModel;
@@ -99,7 +69,7 @@ public class CommunicationManager extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_bluetooth_com);
+        setContentView(R.layout.activity_communication);
 
         // Intent definieren
         Intent newItemIntent = getIntent();
